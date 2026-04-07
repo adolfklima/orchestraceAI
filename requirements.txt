@@ -1,0 +1,25 @@
+# Claude Code Workspace v2 + RAPTOR
+# Pinned versions for reproducible builds
+
+# Formatters (for hooks)
+black==24.10.0
+isort==5.13.2
+
+# Security scanning
+semgrep==1.96.0
+
+# Testing
+pytest==8.3.4
+pytest-cov==6.0.0
+pytest-asyncio==0.24.0
+
+# Optional: RAPTOR security tools
+# gitleaks - install via brew/go, not pip
+# afl++ - install via apt/brew
+
+# Optional: If using FastAPI stack
+# fastapi==0.115.6
+# uvicorn==0.34.0
+# sqlalchemy==2.0.36
+# asyncpg==0.30.0
+# pydantic==2.10.3

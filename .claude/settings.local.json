@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(for f:*)",
+      "Bash(do echo:*)",
+      "Read(//c/Users/adolf/Documents/CLAUDE/orchestrace-AI/**)",
+      "Bash(done)"
+    ]
+  }
+}

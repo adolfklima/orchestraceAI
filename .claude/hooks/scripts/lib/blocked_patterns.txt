@@ -1,0 +1,17 @@
+# Destructive command patterns (used by pre_bash_firewall.sh)
+# One pattern per line, fixed-string matching (case-insensitive)
+# Keep in sync with settings.json deny rules
+rm -rf /
+rm -rf ~
+rm -rf *
+rm -r -f /
+rm --recursive --force
+git reset --hard
+git clean -fdx
+DROP TABLE
+DROP DATABASE
+TRUNCATE TABLE
+> /dev/sd
+mkfs
+dd if=
+:(){:|:&};:

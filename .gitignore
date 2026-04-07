@@ -1,0 +1,50 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.pem
+*.key
+*.crt
+id_rsa*
+id_ed25519*
+secrets.*
+.security_mode
+
+# Build artifacts
+*.sarif
+codeql-db/
+fuzz_output/
+out/
+
+# Logs (session-specific)
+*.log.*.bak
+
+# Temp
+/tmp/
+*.tmp

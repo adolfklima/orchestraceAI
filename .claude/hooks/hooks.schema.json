@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Claude Code Hooks Configuration",
+  "description": "Configuration for Claude Code hook scripts",
+  "type": "object",
+  "properties": {
+    "hooks": {
+      "type": "object",
+      "properties": {
+        "PreToolUse": {
+          "$ref": "#/definitions/hookArray",
+          "description": "Runs before a tool is executed. Exit 2 to block."
+        },
+        "PostToolUse": {
+          "$ref": "#/definitions/hookArray",
+          "description": "Runs after a tool completes successfully."
+        },
+        "Stop": {
+          "$ref": "#/definitions/hookArray",
+          "description": "Runs when Claude attempts to stop. Exit 2 to continue."
+        },
+        "SubagentStop": {
+          "$ref": "#/definitions/hookArray",
+          "description": "Runs when a subagent completes its task."
+        },
+        "SessionStart": {
+          "$ref": "#/definitions/hookArray",
+          "description": "Runs when a new session begins."
+        },
+        "UserPromptSubmit": {
+          "$ref": "#/definitions/hookArray",
+          "description": "Runs when user submits a prompt."
+        },
+        "ContextUpdate": {
+          "$ref": "#/definitions/hookArray",
+          "description": "Runs when context window usage changes."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["hooks"],
+  "definitions": {
+    "hookArray": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "matcher": {
+            "type": "string",
+            "description": "Regex pattern to match tool names. Empty string matches all."
+          },
+          "hooks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["command"],
+                  "description": "Hook type. Currently only 'command' is supported."
+                },
+                "command": {
+                  "type": "string",
+                  "description": "Path to shell script relative to project root."
+                }
+              },
+              "required": ["type", "command"]
+            }
+          }
+        }
+      }
+    }
+  }
+}
